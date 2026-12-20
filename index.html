@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Võ Mạnh Cường · Full-Stack Developer</title>
+  <meta name="description" content="Full-stack developer building real-time video streaming, DRM playback and financial platforms with NestJS, React, Next.js and AWS." />
+  <meta property="og:title" content="Võ Mạnh Cường · Full-Stack Developer" />
+  <meta property="og:description" content="Real-time streaming, DRM video and fintech platforms. NestJS · React · Electron · AWS." />
+  <meta property="og:image" content="assets/avatar.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1224'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23ff8a4c'%3EMC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-pending');
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="intro" id="intro">
+    <div class="call" id="introCall">
+      <div class="call__top mono" aria-hidden="true">
+        <span class="call__rec"><i></i>REC</span>
+        <span class="call__label">Incoming call</span>
+        <span class="call__tc" id="introTc">00:00:00:00</span>
+      </div>
+
+      <div class="call__stage" aria-hidden="true">
+        <div class="call__ringing">
+          <div class="call__ring">
+            <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+            <img class="call__avatar" src="assets/avatar.jpg" alt="" width="120" height="120" />
+          </div>
+          <p class="call__name">Connecting to Cường<span class="call__dots"><i>.</i><i>.</i><i>.</i></span></p>
+          <p class="call__status mono"><span class="call__led"></span><span id="introStatus">gathering ICE candidates</span></p>
+        </div>
+
+        <div class="call__feed">
+          <img class="feed feed--blur" src="assets/avatar.jpg" alt="" />
+          <img class="feed feed--main" src="assets/avatar.jpg" alt="" />
+          <img class="feed feed--r" src="assets/avatar.jpg" alt="" />
+          <img class="feed feed--c" src="assets/avatar.jpg" alt="" />
+          <div class="call__scan"></div>
+          <div class="call__lower">
+            <b>Võ Mạnh Cường</b>
+            <span class="mono">Full-Stack Developer · Hà Nội</span>
+          </div>
+          <span class="call__hd mono">HD · 1080p</span>
+        </div>
+      </div>
+
+      <div class="call__controls">
+        <span class="ctl" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span class="ctl" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.5 21 7.5v9l-5.5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <button class="call__join" id="introJoin" type="button">Join</button>
+      </div>
+    </div>
+    <button class="intro__skip" id="introSkip" type="button">Skip intro</button>
+  </div>
+
+  <header class="nav intro-seq" style="--d:.5s">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Back to top">
+        <span class="brand__dot"></span>manh1cuong23
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero__copy">
+        <p class="live intro-seq" style="--d:.15s"><span class="live__dot"></span>Available for new projects · Hà Nội, VN</p>
+        <h1 class="hero__title">
+          <span class="line intro-seq" style="--d:.2s">Võ Mạnh</span>
+          <span class="line line--accent intro-seq" style="--d:.32s">Cường</span>
+        </h1>
+        <p class="hero__role intro-seq" style="--d:.44s">Full-Stack Developer</p>
+        <p class="hero__lead intro-seq" style="--d:.52s">
+          I build systems that move data in real time: WebRTC streams relayed across regions,
+          DRM-protected video for Zoom, Meet and Teams, and the cash-flow engine behind a U.S. fintech platform.
+        </p>
+        <div class="hero__cta intro-seq" style="--d:.6s">
+          <a class="btn btn--primary" href="#projects">See the work</a>
+          <a class="btn btn--ghost" href="assets/VoManhCuong-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <dl class="stats intro-seq" style="--d:.7s">
+          <div><dt>Experience</dt><dd>2<span>yrs</span></dd></div>
+          <div><dt>U.S. client products</dt><dd>3</dd></div>
+          <div><dt>GPA · HaUI</dt><dd>3.28</dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero__card tilt intro-seq intro-seq--card" style="--d:.3s" aria-label="Profile">
+        <div class="hero__photo">
+          <img src="assets/avatar.jpg" alt="Võ Mạnh Cường" width="455" height="600" />
+        </div>
+        <div class="hero__meta mono">
+          <div><span>stream</span><b>live</b></div>
+          <div><span>codec</span><b>H.264 · CMAF</b></div>
+          <div><span>drm</span><b>Widevine · FairPlay</b></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>NestJS</span><span>React</span><span>Electron</span><span>Next.js</span><span>WebRTC</span><span>Janus Gateway</span><span>HLS</span><span>Widevine</span><span>FairPlay</span><span>PostgreSQL</span><span>Prisma</span><span>GraphQL</span><span>Redis</span><span>BullMQ</span><span>AWS</span><span>Terraform</span>
+        <span>NestJS</span><span>React</span><span>Electron</span><span>Next.js</span><span>WebRTC</span><span>Janus Gateway</span><span>HLS</span><span>Widevine</span><span>FairPlay</span><span>PostgreSQL</span><span>Prisma</span><span>GraphQL</span><span>Redis</span><span>BullMQ</span><span>AWS</span><span>Terraform</span>
+      </div>
+    </div>
+
+    <!-- EXPLORE -->
+    <section class="explore wrap" aria-labelledby="explore-title">
+      <div class="explore__head">
+        <p class="eyebrow">Explore</p>
+        <h2 id="explore-title">Open a card to see the details</h2>
+      </div>
+      <div class="bento">
+        <a class="bento-card b-about" href="#about" style="--tone: var(--cyan)">
+          <span class="bento-card__eyebrow mono">Profile</span>
+          <span class="bento-card__title">About me</span>
+          <span class="b-about__row">
+            <img src="assets/avatar.jpg" alt="" width="64" height="64" />
+            <span><b>Full-Stack Developer</b><br />Two years across the stack: real-time video, DRM and fintech.</span>
+          </span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="bento-card b-stack" href="#stack" style="--tone: #a58bff">
+          <span class="bento-card__eyebrow mono">Skills</span>
+          <span class="bento-card__title">Tech stack</span>
+          <span class="b-stack__grid mono">
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/nestjs.svg" alt="" width="20" height="20" loading="lazy" /></span><span>NestJS</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" /></span><span>React</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/nextjs.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Next.js</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/electron.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Electron</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/si-webrtc.svg" alt="" width="20" height="20" loading="lazy" /></span><span>WebRTC</span></span>
+            <span class="btile"><span class="tech__ico tech__ico--mono" style="--c: #1f6feb">HLS</span><span>HLS</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/graphql.svg" alt="" width="20" height="20" loading="lazy" /></span><span>GraphQL</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/prisma.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Prisma</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Postgres</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/redis.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Redis</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/aws.svg" alt="" width="20" height="20" loading="lazy" /></span><span>AWS</span></span>
+            <span class="btile"><span class="tech__ico"><img src="assets/icons/terraform.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Terraform</span></span>
+          </span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="bento-card b-projects" href="#projects" style="--tone: var(--signal)">
+          <span class="bento-card__eyebrow mono">Case studies</span>
+          <span class="bento-card__title">Projects</span>
+          <span class="b-projects__list">
+            <span class="b-proj">
+              <span class="mono">Fintech · U.S.</span>
+              <b>CashGPS</b>
+              <span>Cash-flow forecasting: bank data, budgets, projected balances.</span>
+            </span>
+            <span class="b-proj">
+              <span class="mono">Real-time video · U.S.</span>
+              <b>Evercast Presenter</b>
+              <span>Secure, in-sync video inside Zoom, Meet and Teams.</span>
+            </span>
+          </span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="bento-card b-exp" href="#experience" style="--tone: #3ddc84">
+          <span class="bento-card__eyebrow mono">Career</span>
+          <span class="bento-card__title">Experience</span>
+          <span class="b-exp__now mono"><i></i>Currently</span>
+          <span class="b-exp__role"><b>Full-Stack Developer</b><br />Neli Softwares · 07/2025 → now</span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="bento-card b-edu" href="#experience" style="--tone: #f2c14e">
+          <span class="bento-card__eyebrow mono">Education</span>
+          <span class="bento-card__title">HaUI · IT</span>
+          <span class="b-edu__gpa">3.28<small>GPA</small></span>
+          <span class="b-edu__note">Excellence Scholarship · research award</span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="bento-card b-contact" href="#contact" style="--tone: #ff6b8b">
+          <span class="bento-card__eyebrow mono">Get in touch</span>
+          <span class="bento-card__title">Let's connect</span>
+          <span class="b-contact__mail mono">vomanhcuong06102003@gmail.com</span>
+          <span class="b-contact__note">Open to full-time and freelance work.</span>
+          <span class="bento-card__go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© <span id="year">2026</span> Võ Mạnh Cường</p>
+    <p class="mono">Nguyên Xá · Bắc Từ Liêm · Hà Nội</p>
+  </footer>
+
+
+  <!-- DETAIL SHEET: one panel at a time, opened from a card or the nav (#about, #projects, ...) -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet__bar">
+      <button class="sheet__back" id="sheetBack" type="button"><span aria-hidden="true">←</span> Back</button>
+      <p class="sheet__title mono" id="sheetTitle">About</p>
+      <nav class="sheet__tabs" aria-label="Sections">
+        <a href="#about" data-tab="about">About</a>
+        <a href="#projects" data-tab="projects">Projects</a>
+        <a href="#experience" data-tab="experience">Experience</a>
+        <a href="#stack" data-tab="stack">Stack</a>
+        <a href="#contact" data-tab="contact">Contact</a>
+      </nav>
+      <button class="sheet__close" id="sheetClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet__scroll" id="sheetScroll">
+      <div class="sheet__inner">
+    <!-- ABOUT -->
+    <section class="panel about" data-panel="about" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Profile</p>
+        <h2>About me</h2>
+      </div>
+      <div class="about__grid">
+        <figure class="about__photo">
+          <img src="assets/avatar.jpg" alt="Võ Mạnh Cường" width="455" height="600" loading="lazy" />
+        </figure>
+        <div class="about__body">
+          
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Nguyên Xá, Bắc Từ Liêm, Hà Nội</dd></div>
+            <div><dt>Role</dt><dd>Full-Stack Developer at Neli Softwares</dd></div>
+            <div><dt>Education</dt><dd>B.Sc. IT, Hanoi University of Industry · GPA 3.28</dd></div>
+            <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python</dd></div>
+          </dl>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">See the projects</a>
+            <a class="btn btn--ghost" href="assets/VoManhCuong-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="panel work" data-panel="projects" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Products I've helped build</h2>
+      </div>
+
+      <!-- CashGPS -->
+      <article class="project tilt" data-accent="cyan">
+        <header class="project__head">
+          <p class="project__kicker mono">Neli Softwares · 2025 → now · Fintech · U.S. client</p>
+          <h3>CashGPS</h3>
+          <p class="project__lead">
+            A cash-flow forecasting platform for businesses. It pulls bank transactions through Plaid and the books
+            from QuickBooks, sorts every transaction into a category, and lays the actuals next to budgets and scheduled
+            bills. An owner opens it and sees today's balance, the end-of-month balance, and the day cash will run low,
+            before that day comes.
+          </p>
+        </header>
+
+        <div class="project__grid">
+          <div class="features">
+            <h4 class="mono">What the product does</h4>
+            <dl>
+              <div><dt>Connect</dt><dd>Bank accounts through Plaid, QuickBooks, or a manual account with a starting balance.</dd></div>
+              <div><dt>Categorise</dt><dd>Rules sort transactions on import; users drag single or grouped transactions between categories.</dd></div>
+              <div><dt>Plan</dt><dd>Master budgets split into sub-budgets: manual, automatic or recurring, spread across a month or consolidated.</dd></div>
+              <div><dt>Schedule</dt><dd>Expected bills and income with repeat rules, created by hand or straight from past actuals.</dd></div>
+              <div><dt>Forecast</dt><dd>A daily, weekly, monthly or quarterly spreadsheet and a calendar of projected balances, green or red against thresholds.</dd></div>
+              <div><dt>Share</dt><dd>Organisations with Admin and Viewer roles, invites, Stripe subscription plans and XLS export.</dd></div>
+            </dl>
+          </div>
+          <div class="project__visual" aria-hidden="true">
+            <svg class="cashflow" viewBox="0 0 320 160" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".35" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line class="cf-threshold" x1="0" y1="118" x2="320" y2="118" />
+              <path class="cf-area" d="M0,70 L40,58 L80,84 L120,76 L160,112 L200,96 L240,60 L280,44 L320,50 L320,160 L0,160 Z" fill="url(#cf)" />
+              <path class="cf-line" d="M0,70 L40,58 L80,84 L120,76 L160,112 L200,96 L240,60 L280,44 L320,50" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle class="cf-low" cx="160" cy="112" r="5" />
+            </svg>
+            <div class="ledger mono">
+              <div><span>Today</span><b>$84,120.00</b></div>
+              <div><span>End of month</span><b class="pos">$91,365.40</b></div>
+              <div><span>Lowest day · 18th</span><b class="neg">$12,480.15</b></div>
+              <div><span>Budget vs actual</span><b>72.4%</b></div>
+            </div>
+            <p class="mono caption">Sample figures for illustration · dashed line is the balance threshold</p>
+          </div>
+        </div>
+
+        <div class="project__mine">
+          <h4 class="mono">What I built <span>330+ commits</span></h4>
+          <ul class="bullets">
+            <li>The <b>budget engine</b>: master and sub-budgets, auto and recurring budgets, spread and consolidate, with sub-budget totals that stay consistent when transactions move between months.</li>
+            <li><b>Balance projections</b>: today, end-of-week and end-of-month balances, coloured daily balances and user-set thresholds on the calendar and spreadsheet.</li>
+            <li><b>Dashboard widgets</b> for account balance, budget vs actual and the cash-flow calendar, plus a spreadsheet API for the mobile app.</li>
+            <li><b>Schedules</b> with advanced repeat rules, created from actual transactions, and one-time items that can move between months.</li>
+            <li><b>XLS export</b> that keeps signs, totals and budget/actual columns exact, so the file matches what is on screen.</li>
+            <li>Passwordless login, organisation roles and invites, <b>Stripe</b> plan billing, and Plaid / QuickBooks connection flows.</li>
+          </ul>
+          <ul class="chips">
+            <li>NestJS</li><li>Next.js</li><li>GraphQL</li><li>Prisma</li><li>PostgreSQL</li><li>Redis Pub/Sub</li><li>Bull</li><li>Stripe</li><li>Plaid</li><li>QuickBooks</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Evercast Presenter -->
+      <article class="project tilt" data-accent="signal">
+        <header class="project__head">
+          <p class="project__kicker mono">Neli Softwares · 2025 → now · Real-time video · U.S. client</p>
+          <h3>Evercast Presenter</h3>
+          <p class="project__lead">
+            Lets film, TV and post-production teams show their work inside the meetings they already use.
+            A presenter shares a screen, a window or a video file from the desktop app or the browser, and everyone
+            in Zoom, Google Meet or Microsoft Teams watches it at high quality and in sync. DRM and watermarks
+            protect unreleased footage.
+          </p>
+        </header>
+
+        <div class="project__grid">
+          <div class="features">
+            <h4 class="mono">What the product does</h4>
+            <dl>
+              <div><dt>Present</dt><dd>Stream a screen, window or file from the Electron desktop app or straight from inside the meeting.</dd></div>
+              <div><dt>Go live</dt><dd>Low-latency WebRTC through media servers in several regions, close to every viewer.</dd></div>
+              <div><dt>Play files</dt><dd>Upload any video format; it is converted to HLS in parallel chunks and plays while it is still uploading.</dd></div>
+              <div><dt>Stay in sync</dt><dd>Play, pause and seek land at the same frame for every participant; control can be locked or handed over.</dd></div>
+              <div><dt>Protect</dt><dd>Widevine, FairPlay and PlayReady DRM, per-viewer forensic watermarks and burned-in text watermarks.</dd></div>
+              <div><dt>Manage</dt><dd>An asset library with S3 uploads, Frame.io and Box sources, thumbnails and per-participant permissions.</dd></div>
+            </dl>
+          </div>
+          <div class="project__visual" aria-hidden="true">
+            <div class="pipeline mono">
+              <div class="node">Desktop<br /><small>Electron</small></div>
+              <div class="wire"><i></i></div>
+              <div class="node">Janus<br /><small>multi-region</small></div>
+              <div class="wire"><i></i></div>
+              <div class="node node--hot">Meeting<br /><small>Zoom · Meet · Teams</small></div>
+            </div>
+            <div class="segments">
+              <span></span><span></span><span></span><span class="enc"></span><span class="enc"></span><span class="enc"></span><span></span><span class="enc"></span>
+            </div>
+            <p class="mono caption">CMAF segments · cbcs encrypted</p>
+          </div>
+        </div>
+
+        <div class="project__mine">
+          <h4 class="mono">What I built <span>1,300+ commits</span></h4>
+          <ul class="bullets">
+            <li><b>DRM playback</b> with Widevine, FairPlay and PlayReady through EZDRM's SPEKE v2, including hardware-DRM fallbacks per browser.</li>
+            <li>The <b>buffered-file pipeline</b>: presigned S3 uploads, parallel conversion, per-segment encryption in <b>Lambda</b>, <b>MediaPackage v2</b> and CloudFront delivery.</li>
+            <li><b>Text watermark burn-in</b> that follows the viewer's seek, so the protected copy is ready where people are watching.</li>
+            <li>Playback fixes for <b>Zoom's WebKit</b> client (freezes after a seek, audio stutter across codecs) and switching sources without dropping the live <b>WebRTC</b> stream.</li>
+            <li>Backend performance and hardening: removed N+1 queries, parallelised media-server calls, and fixed security-audit findings.</li>
+            <li>Infrastructure in <b>Terraform</b> (ECS Fargate, Lambda, Kinesis Firehose, API Gateway) and end-to-end tests for the flows I shipped.</li>
+          </ul>
+          <ul class="chips">
+            <li>NestJS</li><li>React</li><li>Electron</li><li>WebRTC</li><li>Janus</li><li>HLS / CMAF</li><li>EME / DRM</li><li>AWS</li><li>Terraform</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="panel experience" data-panel="experience" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <p class="job__when mono">07/2025 · now</p>
+          <div>
+            <h3>Neli Softwares <span>Full-Stack Developer</span></h3>
+            <p>Core features on Evercast Presenter (real-time streaming, DRM, DAM, AWS infrastructure) and CashGPS (auth, Stripe, financial logic, GraphQL).</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="job__when mono">04/2025 · 07/2025</p>
+          <div>
+            <h3>NKAI <span>Full-Stack Developer</span></h3>
+            <p>Built core features for a U.S. client with React, Node.js (Express) and TypeORM. Focused on performance and code quality in a professional team workflow.</p>
+          </div>
+        </li>
+        <li class="job">
+          <p class="job__when mono">07/2024 · 03/2025</p>
+          <div>
+            <h3>APEC Group <span>Intern Full-Stack Developer</span></h3>
+            <p>Built React interfaces for company projects and customised Directus APIs in Node.js. Picked up NestJS, microservices, Git and Jira.</p>
+          </div>
+        </li>
+        <li class="job job--edu">
+          <p class="job__when mono">2021 · 2025</p>
+          <div>
+            <h3>Hanoi University of Industry <span>B.Sc. Information Technology</span></h3>
+            <p>Graduated with "Very good" classification, GPA 3.28. Second-year Excellence Scholarship and an Encouragement Prize in the school's scientific research competition.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- STACK -->
+    <section class="panel stack" data-panel="stack" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Stack</p>
+        <h2>Tools I reach for</h2>
+      </div>
+      <div class="stack__grid">
+        <div class="cell cell--wide">
+          <h3>Real-time &amp; video</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/si-webrtc.svg" alt="" width="20" height="20" loading="lazy" /></span><span>WebRTC</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #3a9d5d">JG</span><span>Janus Gateway</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #4a5568">WS</span><span>WebSocket</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #1f6feb">HLS</span><span>HLS</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #4285f4">WV</span><span>Widevine</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #555b6e">FP</span><span>FairPlay</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #e47911">MP</span><span>AWS MediaPackage</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Frontend</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/react.svg" alt="" width="20" height="20" loading="lazy" /></span><span>React</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/nextjs.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Next.js</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/electron.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Electron</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/redux.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Redux Toolkit / Saga</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #6b4f2a">Zu</span><span>Zustand</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-reactquery.svg" alt="" width="20" height="20" loading="lazy" /></span><span>TanStack Query</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Backend</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/nestjs.svg" alt="" width="20" height="20" loading="lazy" /></span><span>NestJS</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/express.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Express</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/graphql.svg" alt="" width="20" height="20" loading="lazy" /></span><span>GraphQL</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #2f855a">{ }</span><span>REST</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/django.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Django</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Data</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/postgresql.svg" alt="" width="20" height="20" loading="lazy" /></span><span>PostgreSQL</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/prisma.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Prisma</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-typeorm.svg" alt="" width="20" height="20" loading="lazy" /></span><span>TypeORM</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/mongodb.svg" alt="" width="20" height="20" loading="lazy" /></span><span>MongoDB</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/mysql.svg" alt="" width="20" height="20" loading="lazy" /></span><span>MySQL</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/elasticsearch.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Elasticsearch</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Messaging</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/redis.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Redis Pub/Sub</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/redis.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Redis Streams</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #e0234e">BQ</span><span>BullMQ</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/rabbitmq.svg" alt="" width="20" height="20" loading="lazy" /></span><span>RabbitMQ</span></li></ul>
+        </div>
+        <div class="cell cell--wide">
+          <h3>Cloud &amp; delivery</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/si-amazons3.svg" alt="" width="20" height="20" loading="lazy" /></span><span>AWS S3</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #8c4fff">CF</span><span>CloudFront</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-amazonecs.svg" alt="" width="20" height="20" loading="lazy" /></span><span>ECS Fargate</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-awslambda.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Lambda</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/terraform.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Terraform</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/docker.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Docker</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/githubactions.svg" alt="" width="20" height="20" loading="lazy" /></span><span>GitHub Actions</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-pm2.svg" alt="" width="20" height="20" loading="lazy" /></span><span>PM2</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Languages</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/typescript.svg" alt="" width="20" height="20" loading="lazy" /></span><span>TypeScript</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/javascript.svg" alt="" width="20" height="20" loading="lazy" /></span><span>JavaScript</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/python.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Python</span></li></ul>
+        </div>
+        <div class="cell">
+          <h3>Auth &amp; payments</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/si-stripe.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Stripe</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-auth0.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Auth0</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-amazoncognito.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Cognito</span></li><li class="tech"><span class="tech__ico tech__ico--mono" style="--c: #111111">Pl</span><span>Plaid</span></li></ul>
+        </div>
+        <div class="cell cell--wide">
+          <h3>Tools</h3>
+          <ul><li class="tech"><span class="tech__ico"><img src="assets/icons/si-git.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Git</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-github.svg" alt="" width="20" height="20" loading="lazy" /></span><span>GitHub</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-gitlab.svg" alt="" width="20" height="20" loading="lazy" /></span><span>GitLab</span></li><li class="tech"><span class="tech__ico"><img src="assets/icons/si-jira.svg" alt="" width="20" height="20" loading="lazy" /></span><span>Jira</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="panel contact" data-panel="contact" hidden>
+      <p class="eyebrow">Contact</p>
+      <h2 class="contact__title">Let's build something<br />that streams.</h2>
+      <div class="contact__rows">
+        <div class="contact__row">
+          <span class="mono">Email</span>
+          <a href="mailto:vomanhcuong06102003@gmail.com" id="email">vomanhcuong06102003@gmail.com</a>
+          <button class="copy" type="button" data-copy="vomanhcuong06102003@gmail.com">Copy</button>
+        </div>
+        <div class="contact__row">
+          <span class="mono">Phone</span>
+          <a href="tel:+84352465215">+84 352 465 215</a>
+          <button class="copy" type="button" data-copy="+84352465215">Copy</button>
+        </div>
+        <div class="contact__row">
+          <span class="mono">GitHub</span>
+          <a href="https://github.com/manh1cuong23" target="_blank" rel="noopener">github.com/manh1cuong23</a>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="contact__row">
+          <span class="mono">Facebook</span>
+          <a href="https://www.facebook.com/manhcuong.vo.9461" target="_blank" rel="noopener">facebook.com/manhcuong.vo.9461</a>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+    </section>
+        <a class="sheet__next" id="sheetNext" href="#projects"><span class="mono">Next</span><b>Projects</b><span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="scene.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
