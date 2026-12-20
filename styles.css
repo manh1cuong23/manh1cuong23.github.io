@@ -673,3 +673,25 @@ section { scroll-margin-top: 80px; }
 .b-stack__grid .btile .tech__ico--mono { font-size: 12px; }
 .b-stack:hover .btile { border-color: color-mix(in srgb, var(--tone) 35%, transparent); }
 .b-stack:hover .btile:nth-child(odd) { transform: translateY(-3px); }
+
+/* ---- Phone menu ---- */
+.menu-btn { display: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; place-items: center; align-content: center; gap: 5px; padding: 0; }
+.menu-btn span { display: block; width: 16px; height: 1.8px; border-radius: 2px; background: var(--fg); transition: transform .3s var(--ease); }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.4px) rotate(-45deg); }
+.mobile-menu {
+  display: grid; gap: 2px;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--line);
+  animation: menu-in .3s var(--ease) both;
+}
+@keyframes menu-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+.mobile-menu a { display: flex; align-items: baseline; gap: 14px; padding: 12px 6px; text-decoration: none; font: 700 22px var(--f-display); border-bottom: 1px solid var(--line); }
+.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu a .mono { font-size: 11px; font-weight: 500; color: var(--signal); }
+@media (max-width: 640px) {
+  .menu-btn { display: grid; }
+}
+@media (min-width: 641px) {
+  .mobile-menu { display: none !important; }
+}

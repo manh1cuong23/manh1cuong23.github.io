@@ -13,6 +13,21 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Phone menu: links route through #hash like the rest of the nav, so the sheet opens and the menu closes
+  (function phoneMenu() {
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    function set(open) {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function () { set(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
+    window.addEventListener('hashchange', function () { set(false); });
+  })();
+
   // Intro: an incoming video call. Ring -> join -> glitchy signal -> live -> open into the page.
   // scene.js listens for 'intro:reveal' to assemble the globe.
   (function intro() {

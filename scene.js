@@ -115,8 +115,8 @@ function init() {
   });
 
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(3.6, 0.006, 8, 200),
-    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.4 })
+    new THREE.TorusGeometry(3.2, 0.006, 8, 200),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.25 })
   );
   ring.rotation.x = Math.PI / 2.4;
   rig.add(ring);
@@ -140,18 +140,40 @@ function init() {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
   // Layout: globe sits right on desktop, centred and smaller on mobile
+  // Layout. Desktop: centre the globe on the hero photo card and make it larger than the card,
+  // so the network rings the photo instead of hiding behind it.
+  // Stacked layouts (< 960px): park it in the top-right corner, faded, clear of the headline.
+  let baseOpacity = 1;
+  let scrollP = 0;
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const mobile = w < 960;
-    rig.position.x = mobile ? 0 : 2.6;
-    rig.position.y = mobile ? 1.2 : 0;
-    rig.scale.setScalar(mobile ? 0.72 : 1);
+    const halfH = Math.tan((camera.fov / 2) * Math.PI / 180) * CAM_Z;
+    const halfW = halfH * camera.aspect;
+    const card = document.querySelector('.hero__card');
+    if (w >= 960 && card) {
+      const r = card.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + window.scrollY + r.height / 2;
+      rig.position.x = (cx / w * 2 - 1) * halfW;
+      rig.position.y = -(Math.min(cy, h * 0.62) / h * 2 - 1) * halfH;
+      rig.scale.setScalar(1.2);
+      baseOpacity = 1;
+    } else {
+      rig.position.x = halfW * 0.78;
+      rig.position.y = halfH * 0.72;
+      rig.scale.setScalar(w < 640 ? 0.62 : 0.8);
+      baseOpacity = 0.5;
+    }
+    if (typeof onScroll === 'function') onScroll();
   }
   resize();
   window.addEventListener('resize', resize);
+  // the card's size settles after fonts and the entrance animation
+  window.addEventListener('load', resize);
+  window.addEventListener('intro:reveal', () => setTimeout(resize, 1300), { once: true });
 
   // Pointer parallax + scroll
   const pointer = { x: 0, y: 0 };
@@ -160,11 +182,10 @@ function init() {
     pointer.y = (e.clientY / window.innerHeight - 0.5) * 0.4;
   }, { passive: true });
 
-  let scrollP = 0;
-  const onScroll = () => {
+  function onScroll() {
     scrollP = Math.min(window.scrollY / window.innerHeight, 3);
-    canvas.style.opacity = String(Math.max(0.18, 1 - scrollP * 0.7));
-  };
+    canvas.style.opacity = String(baseOpacity * Math.max(0.18, 1 - scrollP * 0.7));
+  }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -199,7 +220,7 @@ function init() {
     halos.forEach((h) => { h.visible = netP > 0.5; });
 
     ring.scale.setScalar(Math.max(0.001, easeOutCubic(clamp01((t - 0.8) / 1.4))));
-    ring.material.opacity = 0.4 * clamp01((t - 0.8) / 1.0);
+    ring.material.opacity = 0.25 * clamp01((t - 0.8) / 1.0);
   }
 
   function finishAssembly() {
